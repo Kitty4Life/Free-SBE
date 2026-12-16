@@ -1,0 +1,289 @@
+:root {
+  color-scheme: light;
+  --paper: #f4efe4;
+  --ink: #1d1914;
+  --muted: #6d655b;
+  --card: #fffdf8;
+  --line: #e2d8c8;
+  --accent: #c45c26;
+  --accent-ink: #fff8f2;
+  --good: #2f5d45;
+  --shadow: 0 18px 40px rgba(48, 34, 18, 0.08);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, #fffaf1 0, transparent 42%),
+    var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button,
+input,
+a {
+  font: inherit;
+}
+
+.shell {
+  width: min(440px, 100%);
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+}
+
+.top h1 {
+  margin: 6px 0 10px;
+  font-size: 2.15rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lede,
+.hint,
+.meta,
+.source,
+.place-line {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.stack,
+.samples,
+.tenants {
+  display: grid;
+  gap: 12px;
+}
+
+.card,
+.shutter,
+.sample,
+.ghost,
+.primary {
+  border-radius: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.shutter,
+.primary,
+.ghost,
+.sample {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.shutter {
+  min-height: 168px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  align-content: end;
+  gap: 6px;
+}
+
+.shutter span {
+  font-size: 1.7rem;
+}
+
+.shutter small,
+.sample span,
+.hint {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+
+.primary,
+.maps {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 14px 16px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 700;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 13px 16px;
+  text-align: center;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.samples h2,
+.tenants h3,
+.card h2 {
+  margin: 8px 0 0;
+}
+
+.sample {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  background: #f8e4dc;
+  color: #7a2e16;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.working img,
+.thumb {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.thumb {
+  max-height: 180px;
+  object-fit: cover;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 99px;
+  background: #efe6d8;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.preview,
+.unit-pill {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.unit-pill {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f3e2d4;
+  color: #7a3b16;
+  font-weight: 700;
+}
+
+.household {
+  background: #f7f1e6;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.household p,
+.reasons {
+  margin: 6px 0 0;
+}
+
+.reasons {
+  padding-left: 18px;
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+
+.ticket h2 {
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.front-photo {
+  margin: 8px 0 4px;
+}
+
+.front-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #efe6d8;
+}
+
+.front-photo figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}
+
+.ghost.maps {
+  display: block;
+  text-decoration: none;
+}
+
+@media (max-width: 380px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

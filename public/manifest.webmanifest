@@ -1,0 +1,9 @@
+{
+  "name": "Receipt Place",
+  "short_name": "Receipt Place",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#f4efe4",
+  "description": "Read an address from a receipt photo and open that place in Google Maps."
+}
