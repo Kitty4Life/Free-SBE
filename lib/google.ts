@@ -185,6 +185,9 @@ export async function lookupGoogle(request: LookupRequest, apiKey: string): Prom
       lat: resolved?.geometry?.location.lat ?? lat,
       lon: resolved?.geometry?.location.lng ?? lon,
       mapsUrl,
+      streetViewUrl: null,
+      photo: null,
+      photoNote: null,
       confidence: unitMatched || (ranked[0]?.score ?? 0) >= 40 ? "high" : geo ? "medium" : "low",
       matchReasons: reasons,
       household: residence

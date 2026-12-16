@@ -1,5 +1,6 @@
 import { requireIdentity } from "../../../cursor/identity.js";
-import { parseAddress } from "../../../lib/address";
+import { formatAddress, parseAddress } from "../../../lib/address";
+import { attachFrontPhoto } from "../../../lib/front-photo";
 import { lookupPlace } from "../../../lib/lookup";
 import { allowRequest } from "../../../lib/rate-limit";
 import type { LookupRequest, ParsedAddress } from "../../../lib/types";
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
   };
 
   try {
-    const result = await lookupPlace(lookup);
+    const result = await attachFrontPhoto(await lookupPlace(lookup), formatAddress(lookup.parsed));
     return Response.json(result, { headers: { "cache-control": "private, no-store" } });
   } catch {
     return Response.json({ error: "The place lookup failed. Try again in a moment." }, { status: 502 });

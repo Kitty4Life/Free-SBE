@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { formatAddress, parseAddress } from "../lib/address";
 import { parseReceipt } from "../lib/parse-receipt";
 import { SAMPLE_RECEIPTS } from "../lib/sample-places";
@@ -110,6 +110,53 @@ function renderSampleReceipt(lines: string[]): HTMLCanvasElement {
     ctx.fillText(line, canvas.width / 2, 120 + index * 64);
   });
   return canvas;
+}
+
+function FrontPhoto({ imageUrl, caption, credit, crop }: { imageUrl: string; caption: string; credit: string; crop: "left" | "right" | null }) {
+  const [src, setSrc] = useState(imageUrl);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+    setSrc(imageUrl);
+    if (!crop) return;
+    let cancelled = false;
+    const image = new Image();
+    image.onload = () => {
+      if (cancelled) return;
+      const canvas = document.createElement("canvas");
+      const width = image.naturalWidth;
+      const height = image.naturalHeight;
+      const cropWidth = Math.round(width * 0.62);
+      const sx = crop === "right" ? width - cropWidth : 0;
+      const sy = Math.round(height * 0.12);
+      const sh = Math.round(height * 0.78);
+      canvas.width = cropWidth;
+      canvas.height = sh;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.drawImage(image, sx, sy, cropWidth, sh, 0, 0, cropWidth, sh);
+      setSrc(canvas.toDataURL("image/jpeg", 0.86));
+    };
+    image.onerror = () => {
+      if (!cancelled) setFailed(true);
+    };
+    image.src = imageUrl;
+    return () => {
+      cancelled = true;
+    };
+  }, [crop, imageUrl]);
+
+  if (failed) return <p className="hint">The front photo could not be loaded. Open Street View to see the building.</p>;
+  return (
+    <figure className="front-photo">
+      <img src={src} alt={caption} />
+      <figcaption>
+        {caption}
+        <span>{credit}</span>
+      </figcaption>
+    </figure>
+  );
 }
 
 async function recognize(canvas: HTMLCanvasElement, onProgress: (value: number) => void): Promise<string> {
@@ -359,6 +406,16 @@ export function ReceiptApp() {
                   : "Place"}
           </p>
           <h2>{result.place.name}</h2>
+          {result.place.photo ? (
+            <FrontPhoto
+              imageUrl={result.place.photo.imageUrl}
+              caption={result.place.photo.caption}
+              credit={result.place.photo.credit}
+              crop={result.place.photo.crop}
+            />
+          ) : result.place.photoNote ? (
+            <p className="hint">{result.place.photoNote}</p>
+          ) : null}
           <p className="place-line">{result.place.formattedAddress}</p>
           {result.place.unitLabel ? <p className="unit-pill">{result.place.unitLabel}</p> : null}
           <p>{result.place.summary}</p>
@@ -381,6 +438,11 @@ export function ReceiptApp() {
           {mapsUrl ? (
             <a className="primary maps" href={mapsUrl} target="_blank" rel="noreferrer">
               Open in Google Maps
+            </a>
+          ) : null}
+          {result.place.streetViewUrl && safeMapsUrl(result.place.streetViewUrl) ? (
+            <a className="ghost maps" href={safeMapsUrl(result.place.streetViewUrl) ?? undefined} target="_blank" rel="noreferrer">
+              Open Street View
             </a>
           ) : null}
           {result.needsChoice || (result.place.building?.tenants.length ?? 0) > 0 ? (

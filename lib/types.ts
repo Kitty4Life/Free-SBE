@@ -30,6 +30,14 @@ export type HouseholdInfo = {
   note: string;
 };
 
+export type FrontPhoto = {
+  imageUrl: string;
+  caption: string;
+  credit: string;
+  facing: "front" | "nearby";
+  crop: "left" | "right" | null;
+};
+
 export type PlaceResult = {
   id: string;
   name: string;
@@ -44,6 +52,9 @@ export type PlaceResult = {
   lat: number | null;
   lon: number | null;
   mapsUrl: string;
+  streetViewUrl: string | null;
+  photo: FrontPhoto | null;
+  photoNote: string | null;
   confidence: "high" | "medium" | "low";
   matchReasons: string[];
   household: HouseholdInfo | null;

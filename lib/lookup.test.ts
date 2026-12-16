@@ -34,12 +34,12 @@ describe("lookupPlace sample catalog", () => {
     const result = await lookupPlace(
       requestFrom(
         [
-          "RIVERSIDE MARKET DELIVERY",
+          "SOUTH FIRST MARKET DELIVERY",
           "Deliver to:",
           "Maya Chen and Luis Ortega",
-          "220 River Road",
+          "2000 South First Street",
           "Unit 14B",
-          "Austin, TX 78701",
+          "Austin, TX 78704",
         ].join("\n"),
       ),
     );
@@ -54,7 +54,7 @@ describe("lookupPlace sample catalog", () => {
   it("treats a named pair at one house as a shared household", async () => {
     const result = await lookupPlace(
       requestFrom(
-        ["MAPLE HOME SERVICES", "Service for:", "Jordan Hale and Sam Hale", "48 Maple Lane", "Springfield, IL 62704"].join(
+        ["BLANCO HOME SERVICES", "Service for:", "Jordan Hale and Sam Hale", "908 Blanco Street", "Austin, TX 78703"].join(
           "\n",
         ),
       ),

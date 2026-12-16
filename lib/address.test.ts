@@ -15,11 +15,12 @@ describe("parseAddress", () => {
   });
 
   it("keeps an apartment unit", () => {
-    const parsed = parseAddress("220 River Road Unit 14B Austin, TX 78701");
+    const parsed = parseAddress("2000 South First Street Unit 14B Austin, TX 78704");
     assert.ok(parsed);
     assert.equal(parsed.unit, "Unit 14B");
     assert.equal(parsed.city, "Austin");
     assert.equal(parsed.region, "TX");
+    assert.equal(parsed.line1.toLowerCase(), "2000 south first street");
   });
 
   it("reads a hash unit", () => {
@@ -55,20 +56,20 @@ describe("receipt OCR text", () => {
 
   it("reads two people on a shared home receipt", () => {
     const text = [
-      "MAPLE HOME SERVICES",
+      "BLANCO HOME SERVICES",
       "Service for:",
       "Jordan Hale and Sam Hale",
-      "48 Maple Lane",
-      "Springfield, IL 62704",
+      "908 Blanco Street",
+      "Austin, TX 78703",
     ].join("\n");
     const parsed = parseReceipt(text);
     assert.deepEqual(parsed.peopleHints, ["Jordan Hale", "Sam Hale"]);
     assert.ok(parsed.address);
-    assert.equal(parsed.address.line1.toLowerCase(), "48 maple lane");
+    assert.equal(parsed.address.line1.toLowerCase(), "908 blanco street");
   });
 
   it("joins a street line with the city line", () => {
-    const found = findAddressCandidates("220 River Road\nUnit 14B\nAustin, TX 78701");
+    const found = findAddressCandidates("2000 South First Street\nUnit 14B\nAustin, TX 78704");
     assert.ok(found[0]);
     assert.equal(found[0].unit, "Unit 14B");
     assert.equal(formatAddress(found[0]).includes("Unit 14B"), true);

@@ -44,6 +44,9 @@ function sampleResult(place: SamplePlace, request: LookupRequest, chosen: boolea
     lat: place.lat,
     lon: place.lon,
     mapsUrl: sampleMapsUrl({ ...place, name: ambiguous ? place.buildingName ?? place.line1 : place.name, unit, kind: ambiguous ? "building" : place.kind }),
+    streetViewUrl: null,
+    photo: null,
+    photoNote: null,
     confidence: ambiguous ? "low" : unitsMatch(place.unit, request.parsed.unit) || !place.unit ? "high" : "medium",
     matchReasons: [
       "Matched the sample place catalog used when live suite data is unavailable",
@@ -116,6 +119,9 @@ function residenceResult(
       lat: extras.lat,
       lon: extras.lon,
       mapsUrl: publicMapsUrl(unit ? `Residence ${unit}` : "Residence", request, extras.matched),
+      streetViewUrl: null,
+      photo: null,
+      photoNote: null,
       confidence: extras.lat != null ? "medium" : "low",
       matchReasons: [
         extras.matched ? `Address confirmed: ${extras.matched}` : "Address read from the receipt",
@@ -252,6 +258,9 @@ export async function lookupPlace(request: LookupRequest): Promise<LookupRespons
       lat: census?.lat ?? null,
       lon: census?.lon ?? null,
       mapsUrl: publicMapsUrl(name, request, census?.matchedAddress),
+      streetViewUrl: null,
+      photo: null,
+      photoNote: null,
       confidence: census ? "medium" : "low",
       matchReasons: [
         census ? `Address confirmed: ${census.matchedAddress}` : "Used the address printed on the receipt",
