@@ -13,12 +13,18 @@ Tier A uses **one antenna** — set `bearing.enabled: false` in config until Tie
 
 ---
 
+## Already have a **Pi Zero W**?
+
+Skip the Pi row. Use [union-county-nj-pi-zero-w.yaml](../config/us/union-county-nj-pi-zero-w.yaml) — **~$75–90** for SDR + hub + GPS + SD + charger. Details: [pi-zero-w.md](pi-zero-w.md).
+
+---
+
 ## Tier A — Core cart (target ≤ ~$100)
 
 | # | Item | Why | ~$ | Amazon (ASIN) |
 |---|------|-----|-----|----------------|
 | 1 | **RTL-SDR Blog V3** (dongle only, SMA) | 700/800 MHz P25 sweeps; 1 PPM TCXO | 38 | [B0BMKZCKTF](https://www.amazon.com/dp/B0BMKZCKTF) |
-| 2 | **Raspberry Pi Zero 2 W** | Runs `sbe_watch` + web HUD | 15–68 | [B09LH5SBPS](https://www.amazon.com/dp/B09LH5SBPS) — **often ~$68 on Amazon; ~$15 at Micro Center if you can visit one** |
+| 2 | **Raspberry Pi Zero 2 W** *(skip if you have Pi Zero W)* | Runs `sbe_watch` + web HUD | 15–68 | [B09LH5SBPS](https://www.amazon.com/dp/B09LH5SBPS) — **often ~$68 on Amazon; ~$15 at Micro Center if you can visit one** |
 | 3 | **Micro SD 32 GB** (SanDisk Ultra / Samsung) | OS + software | 7 | Search “32GB micro SD A2” |
 | 4 | **Micro USB OTG hub** (powered preferred) | Zero has one USB port — need **SDR + GPS** together | 9–14 | Search “Raspberry Pi Zero OTG powered hub” (e.g. GeeekPi / UGREEN) |
 | 5 | **USB GPS** (VK-172 or VK-162, 9600 baud) | Auto mode by speed | 13–17 | [B078Y52FGQ](https://www.amazon.com/dp/B078Y52FGQ) (VK-162) or search “VK-172 USB GPS” |

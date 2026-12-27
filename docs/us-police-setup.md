@@ -40,9 +40,15 @@ Clone or copy this repo to `/opt/free-sbe`.
 Most Union municipalities use **NJICS** (P25 Phase II), Site **007** Union County Simulcast — [RadioReference system](https://www.radioreference.com/db/sid/7021), [site frequencies](https://www.radioreference.com/db/site/21489).
 
 ```bash
+# Pi Zero 2 W / Pi 3+:
 cp config/us/union-county-nj.yaml config/local.yaml
+# Pi Zero W (slower — 800 MHz only, no direction arrow):
+cp config/us/union-county-nj-pi-zero-w.yaml config/local.yaml
+
 python3 firmware/sbe_watch.py --dry-run
 ```
+
+See [pi-zero-w.md](pi-zero-w.md) if you have a **Pi Zero W**.
 
 - **`active_mode: city`** — tuned for dense suburban RF (Elizabeth, Union Twp, etc.).
 - **`police_talkgroups`** — county + municipal law IDs (encrypted groups still **burst energy** when keyed).

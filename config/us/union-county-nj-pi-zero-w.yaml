@@ -1,0 +1,108 @@
+# Union County NJ + Raspberry Pi Zero W tuning (copy to config/local.yaml)
+#   cp config/us/union-county-nj-pi-zero-w.yaml config/local.yaml
+
+region: us
+county: Union County, NJ
+hardware_profile: pi_zero_w
+
+system:
+  name: NJICS
+  sysid_hex: "39A"
+  site_decimal: 7
+  site_name: Union County Simulcast
+  control_channels_mhz:
+    - 771.40625
+    - 772.73125
+    - 774.68125
+    - 854.7375
+
+active_mode: city
+
+auto_mode:
+  enabled: true
+  gps_serial: /dev/ttyUSB1
+  baud: 9600
+  speed_highway_mph: 50
+  speed_city_mph: 38
+  hold_s: 8
+
+# One antenna on Zero W — arrow needs Pi Zero 2 W+ and RF switch
+bearing:
+  enabled: false
+
+ui:
+  enabled: true
+  host: 0.0.0.0
+  port: 8765
+
+device_index: 0
+gain_db: 38
+ppm_correction: 0
+integration_seconds: 1.25
+dwell_seconds: 0.5
+
+police_uplink_mhz: []
+police_talkgroups:
+  - 4279
+  - 4281
+  - 4283
+  - 4285
+  - 4287
+  - 4289
+  - 4291
+  - 4319
+  - 4241
+  - 4571
+  - 5655
+  - 4971
+  - 4805
+  - 5221
+  - 4485
+  - 4541
+  - 4815
+  - 4535
+  - 4941
+  - 4429
+  - 4675
+  - 4923
+  - 4679
+  - 4505
+  - 6095
+
+bands:
+  - name: 800_mobile_tx
+    start_mhz: 851.0
+    end_mhz: 869.0
+    step_khz: 12.5
+    police_weight: 1.0
+  - name: 800_portable_tx
+    start_mhz: 806.0
+    end_mhz: 824.0
+    step_khz: 12.5
+    police_weight: 1.0
+
+modes:
+  city:
+    min_snr_db: 30
+    min_police_weight: 0.9
+    repeat_hits: 2
+    repeat_window_s: 14
+  highway:
+    min_snr_db: 24
+    min_police_weight: 0.9
+    repeat_hits: 2
+    repeat_window_s: 12
+
+busy_learning:
+  enabled: true
+  history_per_channel: 24
+  min_visits_before_busy: 6
+  busy_fraction: 0.4
+  warmup_sweeps: 6
+
+alert_cooldown_s: 120
+
+rise_detect:
+  enabled: true
+  min_rise_db: 9
+  window_s: 3

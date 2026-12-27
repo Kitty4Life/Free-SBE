@@ -1,0 +1,32 @@
+# Overlay for Raspberry Pi Zero W (single-core, 512 MB).
+# Merge into config/local.yaml OR copy union-county-nj-pi-zero-w.yaml
+#
+# Zero W cannot keep up with 4 bands × 4 antennas — use one antenna,
+# 800 MHz bands only, bearing off unless you accept 30–90 s scan cycles.
+
+hardware_profile: pi_zero_w
+
+# 800 MHz only (Union / NJICS mobile TX); skip 700 sweeps (~2× faster)
+bands:
+  - name: 800_mobile_tx
+    start_mhz: 851.0
+    end_mhz: 869.0
+    step_khz: 12.5
+    police_weight: 1.0
+  - name: 800_portable_tx
+    start_mhz: 806.0
+    end_mhz: 824.0
+    step_khz: 12.5
+    police_weight: 1.0
+
+integration_seconds: 1.25
+dwell_seconds: 0.5
+
+bearing:
+  enabled: false
+  directions: 16
+
+ui:
+  enabled: true
+  host: 0.0.0.0
+  port: 8765
