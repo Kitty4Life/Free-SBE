@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Free-SBE</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0a0a0c;
+      color: #e8e8ec;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .hud {
+      width: min(92vw, 320px);
+      text-align: center;
+    }
+    .compass {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #1a1a22, #0d0d10);
+      border: 2px solid #2a2a35;
+    }
+    .tick {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 2px;
+      height: 12px;
+      margin-left: -1px;
+      transform-origin: 50% 112px;
+      background: #3a3a48;
+    }
+    .tick.major { background: #6a6a80; height: 16px; }
+    .arrow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      margin: -70px 0 0 -18px;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-bottom: 70px solid #e63946;
+      filter: drop-shadow(0 0 8px rgba(230,57,70,0.6));
+      transform-origin: 50% calc(50% + 70px);
+      transition: transform 0.12s linear;
+      opacity: 0.25;
+    }
+    .arrow.live { opacity: 1; }
+    .label-f { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #888; }
+    .meta { font-size: 14px; line-height: 1.5; color: #aaa; }
+    .mode { font-weight: 600; color: #7dd3fc; }
+    .snr { color: #fbbf24; }
+    .off { color: #666; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="compass" id="compass">
+      <span class="label-f">F</span>
+      <div class="arrow" id="arrow"></div>
+    </div>
+    <div class="meta">
+      <div>Mode: <span class="mode" id="mode">—</span></div>
+      <div id="speed" class="off">GPS —</div>
+      <div id="snr" class="off">No signal</div>
+    </div>
+  </div>
+  <script>
+    const DIRS = 16;
+    const compass = document.getElementById("compass");
+    for (let i = 0; i < DIRS; i++) {
+      const t = document.createElement("div");
+      t.className = "tick" + (i % 4 === 0 ? " major" : "");
+      t.style.transform = `rotate(${i * (360 / DIRS)}deg)`;
+      compass.appendChild(t);
+    }
+    const arrow = document.getElementById("arrow");
+    const modeEl = document.getElementById("mode");
+    const speedEl = document.getElementById("speed");
+    const snrEl = document.getElementById("snr");
+
+    function apply(s) {
+      const active = !!s.active;
+      const bin = s.direction ?? 0;
+      const deg = bin * (360 / DIRS);
+      arrow.style.transform = `rotate(${deg}deg)`;
+      arrow.classList.toggle("live", active);
+      const auto = s.auto_mode ? " (auto)" : "";
+      modeEl.textContent = (s.mode || "—") + auto;
+      if (s.speed_mph != null) {
+        speedEl.textContent = Math.round(s.speed_mph) + " mph";
+        speedEl.classList.remove("off");
+      }
+      if (active && s.snr_db != null) {
+        snrEl.textContent = `P25 ~${s.snr_db} dB SNR · bin ${bin}/16`;
+        snrEl.classList.remove("off");
+      } else {
+        snrEl.textContent = "Scanning…";
+        snrEl.classList.add("off");
+      }
+    }
+
+    const es = new EventSource("/events");
+    es.onmessage = (e) => { try { apply(JSON.parse(e.data)); } catch (_) {} };
+    fetch("/api/status").then(r => r.json()).then(apply).catch(() => {});
+  </script>
+</body>
+</html>

@@ -79,8 +79,10 @@ ppm_correction: 2
 ```bash
 cd /opt/free-sbe
 ./firmware/venv/bin/python3 firmware/sbe_watch.py --dry-run   # verify merged config
-sudo ./firmware/venv/bin/python3 firmware/sbe_watch.py         # needs USB SDR
+sudo ./firmware/venv/bin/python3 firmware/sbe_watch.py         # needs USB SDR + GPS for auto mode
 ```
+
+Open the live arrow HUD: **http://\<pi-ip\>:8765/** (see [hud-and-bearing.md](hud-and-bearing.md)).
 
 Alerts are JSON lines on stdout, e.g.:
 

@@ -1,4 +1,5 @@
 config/local.yaml
+var/
 __pycache__/
 *.pyc
 .venv/

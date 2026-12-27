@@ -24,8 +24,35 @@ system:
     - 774.68125
     - 854.7375
 
-# Dense suburban / NYC metro — higher squelch than highway defaults
+# Overridden by auto_mode while driving
 active_mode: city
+
+auto_mode:
+  enabled: true
+  gps_serial: /dev/ttyUSB1
+  baud: 9600
+  # NJ-78 / GSP: highway above 50; local streets below 38 (8s hold)
+  speed_highway_mph: 50
+  speed_city_mph: 38
+  hold_s: 8
+
+bearing:
+  enabled: true
+  directions: 16
+  smooth_alpha: 0.4
+  antennas:
+    - { id: front, azimuth_deg: 0, switch_index: 0 }
+    - { id: right, azimuth_deg: 90, switch_index: 1 }
+    - { id: rear, azimuth_deg: 180, switch_index: 2 }
+    - { id: left, azimuth_deg: 270, switch_index: 3 }
+  rf_switch:
+    gpio_pins: [17, 27]
+    settle_ms: 15
+
+ui:
+  enabled: true
+  host: 0.0.0.0
+  port: 8765
 
 device_index: 0
 gain_db: 38
