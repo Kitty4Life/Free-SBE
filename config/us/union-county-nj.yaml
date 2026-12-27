@@ -1,0 +1,171 @@
+# Union County, New Jersey — NJICS (P25 Phase II), Site 007 simulcast
+# System: https://www.radioreference.com/db/sid/7021 (SysID 39A / WACN BEE00)
+# Site:  https://www.radioreference.com/db/site/21489
+#
+# Copy to config/local.yaml:
+#   cp config/us/union-county-nj.yaml config/local.yaml
+#
+# NJICS is trunked: voice channels rotate. Leave police_uplink_mhz empty and
+# rely on 700/800 mobile-TX sweeps + busy-channel learning (control channels
+# at 771.40625, 772.73125, 774.68125, 854.7375 MHz drop out as "busy").
+# police_talkgroups are for future P25 grant watch; energy detect works even
+# on encrypted PD (Elizabeth, Plainfield, Rahway, Union Twp, etc.).
+
+region: us
+county: Union County, NJ
+system:
+  name: NJICS
+  sysid_hex: "39A"
+  site_decimal: 7
+  site_name: Union County Simulcast
+  control_channels_mhz:
+    - 771.40625
+    - 772.73125
+    - 774.68125
+    - 854.7375
+
+# Overridden by auto_mode while driving
+active_mode: city
+
+auto_mode:
+  enabled: true
+  gps_serial: /dev/ttyUSB1
+  baud: 9600
+  # NJ-78 / GSP: highway above 50; local streets below 38 (8s hold)
+  speed_highway_mph: 50
+  speed_city_mph: 38
+  hold_s: 8
+
+bearing:
+  enabled: true
+  directions: 16
+  smooth_alpha: 0.4
+  antennas:
+    - { id: front, azimuth_deg: 0, switch_index: 0 }
+    - { id: right, azimuth_deg: 90, switch_index: 1 }
+    - { id: rear, azimuth_deg: 180, switch_index: 2 }
+    - { id: left, azimuth_deg: 270, switch_index: 3 }
+  rf_switch:
+    gpio_pins: [17, 27]
+    settle_ms: 15
+
+ui:
+  enabled: true
+  host: 0.0.0.0
+  port: 8765
+
+device_index: 0
+gain_db: 38
+ppm_correction: 0
+integration_seconds: 1.0
+dwell_seconds: 0.2
+
+# Trunked: no fixed per-PD uplink list (dynamic voice channel assignments)
+police_uplink_mhz: []
+
+# Union County law enforcement talkgroups (DEC). Fire/EMS/schools omitted.
+police_talkgroups:
+  # Union County PD / Sheriff / Prosecutor
+  - 4279   # UC PD Patrol
+  - 4281   # UC PD Ops 1
+  - 4283   # UC Detectives
+  - 4285   # UC PD Ops
+  - 4287   # UC Sheriff 1
+  - 4289   # UC Sheriff 2
+  - 4291   # UC Sheriff 3
+  - 4293   # UC Prosec 1
+  - 4295   # UC Prosec 2
+  - 4297   # UC Prosec 3 (enc)
+  - 4299   # UC PD SWAT 1 (enc)
+  - 4301   # UC PD SWAT 2 (enc)
+  - 4303   # UC PD SWAT 3 (enc)
+  # Municipal PD
+  - 4319   # Berkeley Heights PD
+  - 4241   # Elizabeth PD 1 (enc)
+  - 4243   # Elizabeth PD 2 (enc)
+  - 4245   # Elizabeth PD 3 (enc)
+  - 4247   # Elizabeth PD 4 (enc)
+  - 5649   # Elizabeth PD 5 (enc)
+  - 4571   # Fanwood / Scotch Plains PD
+  - 4573   # Fanwood / Scotch Plains PD secondary
+  - 5655   # Garwood PD
+  - 4971   # Hillside PD
+  - 4973   # Hillside PD tac
+  - 4805   # Kean University PD
+  - 5221   # Kenilworth PD
+  - 4485   # Linden PD 1
+  - 4487   # Linden PD 2
+  - 4489   # Linden PD detectives (enc)
+  - 4541   # Mountainside PD
+  - 4815   # New Providence PD
+  - 4535   # Plainfield PD 1 (enc)
+  - 4537   # Plainfield PD 2 (enc)
+  - 4539   # Plainfield PD 3 (enc)
+  - 4405   # Plainfield PD narc (enc)
+  - 4941   # Rahway PD 1 (enc)
+  - 4943   # Rahway PD tac (enc)
+  - 4429   # Roselle PD 1
+  - 4431   # Roselle PD 2
+  - 4433   # Roselle PD 3 (enc)
+  - 4675   # Roselle Park PD 1 (enc)
+  - 4677   # Roselle Park PD 2 (enc)
+  - 4923   # Springfield PD 1
+  - 4925   # Springfield PD 2
+  - 4679   # Union Township PD dispatch (enc)
+  - 4681   # Union Twp PD interop (enc)
+  - 4683   # Union Twp PD CJI (enc)
+  - 4685   # Union Twp PD investigations (enc)
+  - 4739   # Union Twp law all-call
+  - 4505   # Westfield PD 1
+  - 4507   # Westfield PD 2
+  - 4509   # Westfield PD 3
+  - 6095   # Cranford PD 1
+  - 6097   # Cranford PD 2
+
+bands:
+  - name: 800_mobile_tx
+    start_mhz: 851.0
+    end_mhz: 869.0
+    step_khz: 12.5
+    police_weight: 1.0
+  - name: 800_portable_tx
+    start_mhz: 806.0
+    end_mhz: 824.0
+    step_khz: 12.5
+    police_weight: 1.0
+  - name: 700_mobile_tx
+    start_mhz: 769.0
+    end_mhz: 775.0
+    step_khz: 12.5
+    police_weight: 1.0
+  - name: 700_portable_tx
+    start_mhz: 764.0
+    end_mhz: 776.0
+    step_khz: 12.5
+    police_weight: 0.9
+
+modes:
+  city:
+    min_snr_db: 30
+    min_police_weight: 0.9
+    repeat_hits: 2
+    repeat_window_s: 12
+  highway:
+    min_snr_db: 24
+    min_police_weight: 0.9
+    repeat_hits: 2
+    repeat_window_s: 12
+
+busy_learning:
+  enabled: true
+  history_per_channel: 32
+  min_visits_before_busy: 6
+  busy_fraction: 0.4
+  warmup_sweeps: 8
+
+alert_cooldown_s: 120
+
+rise_detect:
+  enabled: true
+  min_rise_db: 9
+  window_s: 3

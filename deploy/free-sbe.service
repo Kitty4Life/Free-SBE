@@ -1,0 +1,14 @@
+[Unit]
+Description=Free-SBE US P25 police-weighted watcher
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/free-sbe
+ExecStart=/opt/free-sbe/venv/bin/python3 /opt/free-sbe/firmware/sbe_watch.py
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
