@@ -23,6 +23,20 @@ That combination is the practical way to get **police-heavy** alerts on a **~$10
 
 Quarter-wave at 851 MHz: \( \lambda/4 \approx 0.088 \) m.
 
+### Dashboard mount (“facing ahead”)
+
+NJICS mobiles use **vertical polarization**. Keep the dipole **vertical** (one element up, one down), not lying flat on the dash pointing at the windshield.
+
+| Mount style | Reception |
+|-------------|-----------|
+| Suction cup on **dash**, dipole **vertical** near the windshield (elements up/down) | Good |
+| Dipole **horizontal** on the dash, arms aimed **forward/aft** | Poor (cross‑polarization vs patrol radios) |
+| Whole puck **flat** on dash but **whip vertical** (single-element stubby) | Good |
+
+“Facing straight ahead” for **one antenna** does not aim the radio pattern like a laser — it is nearly **omnidirectional** around the car when vertical. The **16-direction arrow** (later, with four antennas) is what gives bearing relative to the hood line.
+
+Avoid baking the RTL-SDR in direct sun; tuck the dongle under the dash or in a vent area if you can, with a short SMA extension if needed.
+
 ## Install on the Pi
 
 ```bash
