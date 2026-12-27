@@ -28,6 +28,26 @@ Coupe: rear quarter glass is small—**rear window corner** is the important “
 
 **Do not** put four long cables down the headliner if you can avoid it: switch next to the SDR, **only pigtails** reach the glass.
 
+### No adhesive — suction cup / tape only
+
+| Mount | Use for |
+|-------|---------|
+| **Suction cup** (dipole kit or small PVC cups) | **Rear glass**, **side glass**, **lower windshield corners** (not center windshield) |
+| **Painter’s tape or Scotch tape** | **Dash lip** — light **vertical** SMA stub or zip-tied whip (grams, not ounces) |
+| **Avoid** | 3M adhesive pucks, VHB, permanent glass mounts |
+
+**Suction tips:** dampen the cup, clean glass, press firm; coupe glass is curved—use **small** cups (1–2 in) on flatter zones (rear window, side glass). Re-check after heat/cold.
+
+**Tape tips:** summer sun softens tape; re-tape monthly. Route pigtails so tape doesn’t peel when doors open.
+
+**Four-way arrow without adhesive:**
+
+1. **Rear** — suction on rear glass (best hold).  
+2. **Left / right** — suction on rear **side** glass or lower door glass.  
+3. **Front** — **tape** a short vertical stub on **dash lip** under the glass (no suction on horizontal dash).
+
+Cheap extras: multi-pack **small suction cups** + zip ties; or one more [RTL-SDR dipole suction mount](https://www.amazon.com/dp/B075445JDF) part-style cup from the kit spare parts / “small suction cup mount” search.
+
 ## Parts (arrow add-on)
 
 | Item | ~$ |
