@@ -17,6 +17,10 @@ python3 firmware/sbe_watch.py                         # RTL-SDR on USB
 
 Full wiring, county setup, and legal notes: **[docs/us-police-setup.md](docs/us-police-setup.md)**.
 
+**Hands-off driving:** GPS auto **city/highway** mode + live **16-direction** arrow HUD → **[docs/hud-and-bearing.md](docs/hud-and-bearing.md)** (`http://<pi>:8765/`).
+
+**Amazon parts (~$100):** **[docs/amazon-shopping-under-100.md](docs/amazon-shopping-under-100.md)**.
+
 ## What the Instagram reel is showing
 
 Account **driveblindspot** promotes **Blind Spot**: an in-car device (beeps, LEDs, small display) that warns when it believes a **police / emergency vehicle radio** is nearby—even without lights and sirens. It is **pre-production** (waitlist-style marketing; comments ask about range and orders).
