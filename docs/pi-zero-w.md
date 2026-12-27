@@ -1,4 +1,17 @@
-# Raspberry Pi Zero W
+# Raspberry Pi Zero W vs Zero 2 W
+
+**Have both?** Put the **Zero 2 W in the car** and keep the Zero W for bench tests or a spare.
+
+| Use | Board | Config |
+|-----|--------|--------|
+| **Car (recommended)** | **Pi Zero 2 W** | `config/us/union-county-nj.yaml` — 700+800 MHz, optional 16-dir arrow with RF switch |
+| **Car (minimal)** or spare | Pi Zero W | `config/us/union-county-nj-pi-zero-w.yaml` — 800 MHz only, no arrow |
+
+Same SD image can boot either board; swap `config/local.yaml` if you move the card between them.
+
+---
+
+## Pi Zero W only
 
 Your **Pi Zero W** is fine for **detect + GPS auto mode + phone HUD**. It is **too slow** for the full **4-antenna / 16-direction** loop unless you accept very long gaps between updates.
 
@@ -52,4 +65,13 @@ Under-powered setups reboot or drop the SDR.
 
 The web UI at **:8765** still runs. With bearing off, the arrow stays dim; you still get **mode**, **speed**, and **SNR** when a burst is seen.
 
-To enable direction later: **Pi Zero 2 W** (or Pi 3) + RF switch kit — see [hud-and-bearing.md](hud-and-bearing.md).
+## Pi Zero 2 W (full build)
+
+```bash
+cp config/us/union-county-nj.yaml config/local.yaml
+```
+
+- All four 700/800 MHz bands, faster scans, web HUD with live arrow **after** you add the [4-antenna RF switch](hud-and-bearing.md).
+- Until the switch is wired, set `bearing.enabled: false` (same as Zero W).
+
+**Amazon add-ons for Zero 2 W arrow** (optional, ~$35–55): PE42421-class SP4T switch, 4× SMA pigtails, 806–960 MHz antennas — see [amazon-shopping-under-100.md](amazon-shopping-under-100.md) Tier B.
