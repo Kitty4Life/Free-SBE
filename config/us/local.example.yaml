@@ -1,0 +1,19 @@
+# Example: customize for your county (see docs/us-police-setup.md).
+# Save as config/local.yaml (gitignored).
+
+region: us
+
+# Madison WI–style example (REPLACE with your RadioReference export).
+police_uplink_mhz:
+  - 851.0125
+  - 851.0250
+
+# Law-enforcement talkgroups on your P25 system (for future grant watch).
+# Example IDs only — look up yours on RadioReference → Trunked System → Talkgroups.
+police_talkgroups:
+  - 1001   # e.g. PD dispatch
+  - 1002   # e.g. PD tac
+
+active_mode: highway
+gain_db: 42
+ppm_correction: 2

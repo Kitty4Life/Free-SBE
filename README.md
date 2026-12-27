@@ -1,8 +1,21 @@
 # Free-SBE
 
-Open, receive-only **emergency-service radio activity** detector inspired by commercial “Blu Eye” / social “Blind Spot” style gadgets. Goal: useful alerts at **~¼ mile (400 m)** for about **$100** in parts.
+Open, receive-only **US P25 police-weighted** proximity detector (~**¼ mile** / **$100**), inspired by Blu Eye / “Blind Spot”–style gadgets.
 
-This is **not** a radar detector. It does **not** decode voice or data—only presence/strength of known public-safety RF bursts.
+- **Not** a radar detector.
+- **Does not** decode voice—only RF energy on public-safety transmit bands (700/800 MHz by default).
+- **Police focus:** narrow with `police_uplink_mhz` in `config/local.yaml` (from RadioReference).
+
+## Quick start (US police)
+
+```bash
+pip install -r firmware/requirements.txt
+cp config/us/local.example.yaml config/local.yaml   # edit uplink freqs
+python3 firmware/sbe_watch.py --dry-run
+python3 firmware/sbe_watch.py                         # RTL-SDR on USB
+```
+
+Full wiring, county setup, and legal notes: **[docs/us-police-setup.md](docs/us-police-setup.md)**.
 
 ## What the Instagram reel is showing
 
@@ -115,18 +128,15 @@ Same as Path A, but antennas and scan plans must match **your** band plan (RR Te
 
 ---
 
-## Suggested MVP for Free-SBE (software repo)
-
-1. **Hardware path:** Path A (RTL-SDR + Pi Zero 2 W) for fastest bring-up.
-2. **Features:** ignition-aware power; squelch presets `CITY` / `HIGHWAY`; strength bar; beep only on **repeated** threshold crossings (e.g. ≥2 hits in 12 s).
-3. **Later:** optional burst-shape classifier (reduce false positives from pagers/ISM).
-
-Directory layout (planned):
+## Repository layout
 
 ```
-firmware/          # Pi service: scan, filters, GPIO/OLED
-config/            # Per-country frequency plans (no secrets)
-docs/antenna.md    # Mounting and λ/4 calculators
+firmware/sbe_watch.py   # Main watcher (rtl_power → JSON alerts)
+firmware/scanner.py     # rtl_power CSV → SNR
+config/us/              # US P25 police defaults + local.example.yaml
+config/local.yaml       # Your county uplinks (gitignored)
+docs/us-police-setup.md
+deploy/free-sbe.service
 ```
 
 ---
