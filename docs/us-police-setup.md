@@ -35,6 +35,22 @@ sudo /opt/free-sbe/venv/bin/pip install -r firmware/requirements.txt
 
 Clone or copy this repo to `/opt/free-sbe`.
 
+## Union County, New Jersey (ready-made)
+
+Most Union municipalities use **NJICS** (P25 Phase II), Site **007** Union County Simulcast — [RadioReference system](https://www.radioreference.com/db/sid/7021), [site frequencies](https://www.radioreference.com/db/site/21489).
+
+```bash
+cp config/us/union-county-nj.yaml config/local.yaml
+python3 firmware/sbe_watch.py --dry-run
+```
+
+- **`active_mode: city`** — tuned for dense suburban RF (Elizabeth, Union Twp, etc.).
+- **`police_talkgroups`** — county + municipal law IDs (encrypted groups still **burst energy** when keyed).
+- **Trunked:** leave `police_uplink_mhz` empty; control channels are learned as always-busy and suppressed.
+- **Clark / Summit** PD may not appear as separate NJICS tags; verify on RR if you need them added.
+
+On the Turnpike/GSP, **NJSP** uses other NJICS sites — you may still see 700/800 energy from state units.
+
 ## Configure for your county PD
 
 1. Open [RadioReference](https://www.radioreference.com/) → your county → **Trunked System(s)** used by police.

@@ -24,12 +24,27 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_config() -> dict:
-    paths = [ROOT / "config" / "local.yaml", ROOT / "config" / "us" / "police_default.yaml"]
+    paths = [
+        ROOT / "config" / "local.yaml",
+        ROOT / "config" / "us" / "police_default.yaml",
+    ]
     merged: dict = {}
     for p in paths:
         if p.exists():
             with p.open() as f:
-                merged.update(yaml.safe_load(f) or {})
+                data = yaml.safe_load(f) or {}
+                # local.yaml replaces lists/maps wholesale for these keys
+                for key in (
+                    "bands",
+                    "modes",
+                    "busy_learning",
+                    "police_talkgroups",
+                    "police_uplink_mhz",
+                ):
+                    if key in data:
+                        merged[key] = data[key]
+                        data = {k: v for k, v in data.items() if k != key}
+                merged.update(data)
     return merged
 
 
